@@ -1,0 +1,31 @@
+server:
+  port: ${PORT:8082}
+
+spring:
+  application:
+    name: user-role-service
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:file:./data/userdb;DB_CLOSE_DELAY=-1;MODE=PostgreSQL}
+    username: ${DATABASE_USER:sa}
+    password: ${DATABASE_PASSWORD:}
+    driver-class-name: ${DATABASE_DRIVER:org.h2.Driver}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  h2:
+    console:
+      enabled: true
+
+lms:
+  jwt:
+    secret: ${JWT_SECRET:lms-super-secret-jwt-key-change-in-production-2026}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  internal:
+    secret: ${INTERNAL_SECRET:lms-internal-service-secret-2026}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html

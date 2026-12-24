@@ -1,0 +1,29 @@
+server:
+  port: ${PORT:8083}
+
+spring:
+  application:
+    name: course-service
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:file:./data/coursedb;DB_CLOSE_DELAY=-1;MODE=PostgreSQL}
+    username: ${DATABASE_USER:sa}
+    password: ${DATABASE_PASSWORD:}
+    driver-class-name: ${DATABASE_DRIVER:org.h2.Driver}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+lms:
+  user-service-url: ${USER_SERVICE_URL:http://localhost:8082}
+  jwt:
+    secret: ${JWT_SECRET:lms-super-secret-jwt-key-change-in-production-2026}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  internal:
+    secret: ${INTERNAL_SECRET:lms-internal-service-secret-2026}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
