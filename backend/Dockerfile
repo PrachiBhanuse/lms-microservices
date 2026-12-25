@@ -18,4 +18,4 @@ ARG SERVICE
 WORKDIR /app
 COPY --from=build /app/${SERVICE}/target/*.jar app.jar
 EXPOSE 8080 8081 8082 8083
-ENTRYPOINT ["java", "-Xmx256m", "-XX:MaxMetaspaceSize=128m", "-Xss512k", "-XX:+UseSerialGC", "-XX:TieredStopAtLevel=1", "-jar", "app.jar"]'
+ENTRYPOINT ["java", "-Xmx256m", "-XX:MaxMetaspaceSize=128m", "-Xss512k", "-XX:+UseSerialGC", "-XX:TieredStopAtLevel=1", "-jar", "app.jar"]
